@@ -1,3 +1,7 @@
+/**
+ * Unit test settings (npm test). Tests run in Node by default; files that need
+ * a DOM opt in with a "// @vitest-environment jsdom" comment on their first line.
+ */
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({

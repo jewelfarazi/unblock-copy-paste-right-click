@@ -1,3 +1,7 @@
+/**
+ * E2E test settings (npm run test:e2e). Tests run one at a time because each
+ * launches its own Chromium with the extension loaded.
+ */
 import { defineConfig } from '@playwright/test';
 
 export const FIXTURE_PORT = 4173;

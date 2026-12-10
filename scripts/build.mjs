@@ -1,10 +1,23 @@
 /**
  * Builds the extension into dist/ (or dist-e2e/ with --e2e).
  *
- * Output is bundled but not minified: Web Store reviewers read the code, and
- * readable code is reviewed faster. The --e2e build also grants localhost
- * access up front, because automated tests cannot click Chrome's permission
- * prompt.
+ * Usage:
+ *   npm run build       -> dist/      (load this in Chrome, or zip it for the store)
+ *   npm run build:e2e   -> dist-e2e/  (used only by the E2E tests)
+ *
+ * What it does:
+ *   1. Bundles each entry point and its imports into one plain script with
+ *      esbuild. Content scripts cannot use ES module imports, so bundling is
+ *      required.
+ *   2. Writes manifest.json, taking the version from package.json.
+ *   3. Copies the popup's HTML and CSS and the PNG icons.
+ *
+ * The output is bundled but not minified: Web Store reviewers read the code,
+ * and readable code is reviewed faster.
+ *
+ * The E2E build differs in two ways: it grants localhost access up front,
+ * because automated tests cannot click Chrome's permission prompt, and it
+ * keeps the popup's E2E_ONLY test hook.
  */
 import { build } from 'esbuild';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -18,6 +31,7 @@ const outdir = resolve(root, isE2e ? 'dist-e2e' : 'dist');
 const fromRoot = (path) => resolve(root, path);
 const readJson = async (path) => JSON.parse(await readFile(fromRoot(path), 'utf8'));
 
+/** Step 1: one bundled script per entry point. */
 async function bundleScripts() {
   await build({
     absWorkingDir: root,
@@ -33,10 +47,12 @@ async function bundleScripts() {
     target: 'chrome120',
     legalComments: 'none',
     logLevel: 'warning',
+    // Deletes code inside `E2E_ONLY: { ... }` blocks from the store build.
     dropLabels: isE2e ? [] : ['E2E_ONLY'],
   });
 }
 
+/** Step 2: manifest.json, with the version from package.json. */
 async function writeManifest() {
   const [pkg, template] = await Promise.all([readJson('package.json'), readJson('src/manifest.json')]);
   const manifest = {
@@ -47,6 +63,7 @@ async function writeManifest() {
   await writeFile(resolve(outdir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
+/** Step 3: files that need no bundling. The icon's SVG source is not shipped. */
 async function copyStatic() {
   await mkdir(resolve(outdir, 'popup'), { recursive: true });
   await Promise.all([

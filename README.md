@@ -57,6 +57,9 @@ Standard and **MAX** for Aggressive.
 
 ## How it works
 
+For a full walkthrough of the code, start with
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 | Layer | File | What it does |
 |---|---|---|
 | Event shield | `src/content/event-unblocker.js` | Capture-phase listener on `window` that calls `stopImmediatePropagation()` for right-click, copy, cut, paste, selection and clipboard shortcuts. The page's handlers never run; the browser's default action still happens. |

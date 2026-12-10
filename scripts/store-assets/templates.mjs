@@ -1,8 +1,21 @@
 /**
- * HTML templates for the Web Store listing images. Each returns a full page
- * sized to the asset. The popup card reuses the real popup.css, so the images
- * match what users will see.
+ * HTML templates for the Chrome Web Store listing images.
+ *
+ * Each exported function returns a complete HTML page at the exact pixel size
+ * the store requires. scripts/render-store-assets.mjs opens each page in
+ * Chromium and saves a screenshot.
+ *
+ * The popup shown in the images is the real popup.html and popup.css, filled
+ * in with example data by popupCard(), so the images always match the popup
+ * that ships.
+ *
+ * Each template receives `ctx`:
+ *   ctx.popupCss   contents of src/popup/popup.css
+ *   ctx.popupMain  the <main> element of src/popup/popup.html
+ *   ctx.iconUri    the 128 px icon as a data: URI
  */
+
+/** Styles shared by every image: background, card shadow, brand line. */
 
 const BASE_CSS = `
   * { box-sizing: border-box; }
@@ -26,8 +39,17 @@ const BASE_CSS = `
 `;
 
 /**
- * Fills the real popup markup (from src/popup/popup.html) with a given state,
- * so the store images always match the shipped popup.
+ * Fills the real popup markup with an example state.
+ *
+ * It works by plain text replacement on popup.html, so each search string
+ * below must match popup.html exactly. If you change those parts of
+ * popup.html, update them here too.
+ *
+ * @param {object} options
+ * @param {string} options.site     Hostname shown in the popup.
+ * @param {string} options.mode     "off", "standard" or "aggressive".
+ * @param {string} [options.status] Status message, if any.
+ * @param {boolean} [options.showOnce] Show the "Only need it right now?" section.
  */
 const popupCard = ({ popupCss, popupMain, site, mode, status = '', showOnce = false }) => {
   const markup = popupMain
@@ -36,8 +58,10 @@ const popupCard = ({ popupCss, popupMain, site, mode, status = '', showOnce = fa
     .replace(`value="${mode}"`, `value="${mode}" checked`)
     .replace('<p class="popup__note" id="access-note">', `<p class="popup__note" id="access-note"${mode === 'off' ? '' : ' hidden'}>`)
     .replace('<section class="once" id="once-section"', `<section class="once" id="once-section"${showOnce ? '' : ' hidden'}`)
-    .replace('<p class="once__shortcut" id="once-shortcut" hidden></p>', '<p class="once__shortcut" id="once-shortcut">Keyboard shortcut: Alt+Shift+U</p>')
+    .replace('<kbd class="once__shortcut" id="once-shortcut" title="Keyboard shortcut" hidden></kbd>', '<kbd class="once__shortcut" id="once-shortcut" title="Keyboard shortcut">Alt+Shift+U</kbd>')
     .replace('aria-live="polite"></p>', `aria-live="polite">${status}</p>`);
+  // Scope the popup's CSS variables to the card and drop its dark-mode block,
+  // so the images are always in light mode.
   return `
   <style>${popupCss.replace(/:root/g, '.popup-scope').replace(/@media \(prefers-color-scheme: dark\)[\s\S]*?\n}\n/, '')}</style>
   <div class="card popup-scope" style="display: inline-block; text-align: left; font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--fg);">
@@ -45,12 +69,14 @@ const popupCard = ({ popupCss, popupMain, site, mode, status = '', showOnce = fa
   </div>`;
 };
 
+/** Wraps `body` in a full HTML page of the given pixel size. */
 const page = (width, height, body, extraCss = '') => `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>${BASE_CSS}
   body.asset { width: ${width}px; height: ${height}px; }
   ${extraCss}
 </style></head><body class="asset">${body}</body></html>`;
 
+/** Screenshot 1 (1280x800): headline and benefits, with the popup in Standard. */
 export function screenshotOverview(ctx) {
   return page(1280, 800, `
     <div class="layout">
@@ -76,6 +102,7 @@ export function screenshotOverview(ctx) {
   `);
 }
 
+/** Screenshot 2 (1280x800): the popup next to a plain explanation of each option. */
 export function screenshotModes(ctx) {
   const item = (title, text) => `<li><strong>${title}</strong><span>${text}</span></li>`;
   return page(1280, 800, `
@@ -103,6 +130,7 @@ export function screenshotModes(ctx) {
   `);
 }
 
+/** Small promo tile (440x280): icon, name and tagline. */
 export function promoTile(ctx) {
   return page(440, 280, `
     <div class="tile">
@@ -116,6 +144,7 @@ export function promoTile(ctx) {
   `);
 }
 
+/** Marquee promo tile (1400x560): name, tagline and the popup. */
 export function marquee(ctx) {
   return page(1400, 560, `
     <div class="layout">

@@ -1,5 +1,13 @@
+/**
+ * Small in-memory fakes of the chrome.* APIs, for unit tests.
+ *
+ * Source modules take chrome APIs as parameters (for example
+ * createScriptSyncer(chrome.scripting)), so tests pass these fakes instead.
+ * Each method is a vi.fn() spy, so tests can also check how it was called.
+ */
 import { vi } from 'vitest';
 
+/** Fake of a chrome event (addListener / removeListener), plus emit() to fire it. */
 export function createFakeEvent() {
   const listeners = new Set();
   return {
@@ -10,6 +18,10 @@ export function createFakeEvent() {
   };
 }
 
+/**
+ * Fake chrome.storage area. Fires onChanged with the same shape as Chrome.
+ * dump() returns the current contents.
+ */
 export function createFakeStorageArea(initial = {}, areaName = 'sync') {
   let data = { ...initial };
   const onChanged = createFakeEvent();
@@ -46,6 +58,7 @@ export function createFakeStorageArea(initial = {}, areaName = 'sync') {
   };
 }
 
+/** Fake chrome.scripting that remembers registered content scripts. */
 export function createFakeScripting() {
   let registered = [];
   return {
@@ -63,6 +76,7 @@ export function createFakeScripting() {
   };
 }
 
+/** Fake chrome.permissions. request() always grants, like a user clicking Allow. */
 export function createFakePermissions(grantedOrigins = []) {
   let granted = new Set(grantedOrigins);
   return {

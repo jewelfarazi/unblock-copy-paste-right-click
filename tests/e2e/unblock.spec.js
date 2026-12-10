@@ -1,5 +1,17 @@
+/**
+ * End-to-end tests: the built extension in real Chromium, against the fixture
+ * pages in tests/e2e/fixtures/.
+ *
+ * Each blocking technique is tested twice:
+ *   - on OTHER_ORIGIN (extension off), to prove the fixture really blocks;
+ *   - on ENABLED_ORIGIN (extension on), to prove the extension unblocks it.
+ */
 import { ENABLED_ORIGIN, OTHER_ORIGIN, expect, test } from './extension-fixture.js';
 
+/**
+ * Fixture pages record each blocking handler that runs in window.__hits.
+ * An empty list means the page's blockers never ran.
+ */
 const hits = (page) => page.evaluate(() => window.__hits);
 
 test.describe('right-click', () => {

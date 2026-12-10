@@ -1,5 +1,7 @@
 /**
- * Serves tests/e2e/fixtures on localhost for the E2E suite.
+ * Tiny static server for the E2E fixture pages in tests/e2e/fixtures/.
+ * Started automatically by Playwright (see playwright.config.js).
+ * Serves only .html files from that folder.
  */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';

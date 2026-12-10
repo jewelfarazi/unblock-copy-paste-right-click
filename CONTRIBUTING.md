@@ -8,6 +8,12 @@ Open a "Site still blocked" issue and include the page URL, the mode you
 used (Standard or Aggressive) and what did not work. Do not include passwords,
 account numbers or other personal data in screenshots or text.
 
+## Finding your way around
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the extension is
+built and which file does what. Every source file also starts with a comment
+describing its job.
+
 ## Setting up
 
 Requires Node.js 20 or later.

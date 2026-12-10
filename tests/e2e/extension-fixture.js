@@ -1,3 +1,16 @@
+/**
+ * Playwright fixtures for the E2E tests.
+ *
+ * Every test gets a fresh Chromium with the E2E build (dist-e2e/) loaded:
+ *   context  the browser, with clipboard access allowed for the fixture pages
+ *   worker   the extension's service worker, for calling chrome.* APIs
+ *   setMode  saves a mode for "localhost" and waits until the extension has
+ *            re-registered its content scripts
+ *
+ * Fixture pages are served on both localhost (the site we enable) and
+ * 127.0.0.1 (a site never enabled), so each test can compare "extension on"
+ * with "extension off" on identical pages.
+ */
 import { test as base, chromium, expect } from '@playwright/test';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +45,7 @@ export const test = base.extend({
         if (m === 'off') await chrome.storage.sync.remove('site:localhost');
         else await chrome.storage.sync.set({ 'site:localhost': m });
       }, mode);
+      // Number of registered scripts per mode (see src/background/script-registry.js).
       const expected = { off: 0, standard: 1, aggressive: 2 }[mode];
       await expect.poll(() => worker.evaluate(async () =>
         (await chrome.scripting.getRegisteredContentScripts()).length)).toBe(expected);
