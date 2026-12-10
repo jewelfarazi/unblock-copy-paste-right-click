@@ -29,6 +29,7 @@ async function start() {
     async onOnce() {
       view.setBusy(true);
       const outcome = await unblockOnce({ state, scripting: chrome.scripting });
+      if (outcome.ok) view.hideOnce();
       view.showStatus(outcome.message, false);
       view.setBusy(false);
     },
@@ -39,5 +40,9 @@ async function start() {
     },
   });
 }
+
+// The E2E build exposes the view so tests can measure real popup layouts.
+// The store build replaces __E2E__ with false and drops this block.
+if (__E2E__) window.__popupTestHooks = { createPopupView };
 
 start();

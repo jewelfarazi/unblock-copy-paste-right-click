@@ -106,6 +106,7 @@ describe('unblockOnce', () => {
     const result = await unblockOnce({ scripting, state: baseState });
     expect(scripting.executeScript).toHaveBeenCalledWith(expect.objectContaining({ files: ['content.js'] }));
     expect(result.message).toMatch(/until you reload/i);
+    expect(result.ok).toBe(true);
   });
 
   it('reports failure', async () => {
@@ -113,6 +114,7 @@ describe('unblockOnce', () => {
     scripting.executeScript.mockRejectedValue(new Error('nope'));
     const result = await unblockOnce({ scripting, state: baseState });
     expect(result.message).toMatch(/could not/i);
+    expect(result.ok).toBe(false);
   });
 });
 

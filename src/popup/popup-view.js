@@ -7,6 +7,7 @@ const OFF = 'off';
 export function createPopupView(doc) {
   const el = (id) => doc.getElementById(id);
   const radios = () => [...doc.querySelectorAll('input[name="mode"]')];
+  const isOff = () => radios().find((input) => input.checked)?.value === OFF;
 
   return Object.freeze({
     render(state) {
@@ -23,12 +24,21 @@ export function createPopupView(doc) {
 
     setShortcut(shortcut) {
       el('once-shortcut').hidden = !shortcut;
-      el('once-shortcut').textContent = shortcut ? `Keyboard shortcut: ${shortcut}` : '';
+      el('once-shortcut').textContent = shortcut ?? '';
     },
 
+    // Chrome caps popups at 600 px. A status message takes the place of the
+    // access note, and the one-time option steps aside while a reload is
+    // pending, so the popup never needs a scrollbar.
     showStatus(message, needsReload) {
       el('status').textContent = message ?? '';
       el('reload').hidden = !needsReload;
+      el('access-note').hidden = Boolean(message) || !isOff();
+      if (needsReload) el('once-section').hidden = true;
+    },
+
+    hideOnce() {
+      el('once-section').hidden = true;
     },
 
     setBusy(busy) {

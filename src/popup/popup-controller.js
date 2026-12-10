@@ -68,9 +68,9 @@ export async function applyMode({ state, nextMode, permissions, scripting, saveS
 export async function unblockOnce({ state, scripting }) {
   try {
     await injectIntoTab({ scripting, tabId: state.tabId });
-    return { message: MESSAGES.once };
+    return { ok: true, message: MESSAGES.once };
   } catch {
-    return { message: MESSAGES.onceFailed };
+    return { ok: false, message: MESSAGES.onceFailed };
   }
 }
 

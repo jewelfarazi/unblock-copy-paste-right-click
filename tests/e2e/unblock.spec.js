@@ -128,6 +128,40 @@ test.describe('popup', () => {
   });
 });
 
+test.describe('popup height', () => {
+  // Chrome caps extension popups at 600 px and adds a scrollbar beyond that.
+  const POPUP_MAX_HEIGHT = 600;
+  const STATES = [
+    { name: 'off, nothing done yet', mode: 'off', status: '', reload: false },
+    { name: 'access refused', mode: 'off', status: 'Chrome access was not granted, so nothing changed.', reload: false },
+    { name: 'turned off, reload pending', mode: 'off', status: 'Turned off for this site. Reload the page to put it back to normal.', reload: true },
+    { name: 'unblocked once', mode: 'off', status: 'Unblocked on this page until you reload or leave it.', reload: false, onceDone: true },
+    { name: 'standard enabled', mode: 'standard', status: 'Done. Right-click, copy and paste now work on this site. If something is still blocked, reload the page.', reload: false },
+    { name: 'aggressive, reload pending', mode: 'standard', status: 'Switched to Standard. Reload the page to finish turning Aggressive off.', reload: true },
+  ];
+
+  for (const state of STATES) {
+    test(`never scrolls: ${state.name}`, async ({ context, worker }) => {
+      const extensionId = new URL(worker.url()).host;
+      const page = await context.newPage();
+      await page.setViewportSize({ width: 800, height: 1200 });
+      await page.goto(`chrome-extension://${extensionId}/popup/popup.html`);
+      await expect(page.locator('#unsupported')).toBeVisible();
+      const height = await page.evaluate(async (s) => {
+        const { createPopupView } = window.__popupTestHooks;
+        const view = createPopupView(document);
+        view.render({ supported: true, hostname: 'a-fairly-long-subdomain.example-site.com', mode: s.mode });
+        view.setShortcut('Alt+Shift+U');
+        view.showStatus(s.status || null, s.reload);
+        if (s.onceDone) view.hideOnce();
+        return Math.ceil(document.body.getBoundingClientRect().height);
+      }, state);
+      console.log(`popup height (${state.name}): ${height}px`);
+      expect(height).toBeLessThanOrEqual(POPUP_MAX_HEIGHT);
+    });
+  }
+});
+
 test.describe('aggressive mode', () => {
   test('Standard mode cannot reach listeners off the window event path', async ({ context, setMode }) => {
     await setMode('standard');

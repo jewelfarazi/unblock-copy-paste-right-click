@@ -80,6 +80,27 @@ describe('createPopupView', () => {
     expect($('once-shortcut').hidden).toBe(true);
   });
 
+  // Chrome caps popups at 600 px; these keep the popup short enough to never scroll.
+  it('hides the access note while a status message is shown', () => {
+    view.render({ supported: true, hostname: 'a.com', mode: 'off' });
+    view.showStatus('Chrome access was not granted, so nothing changed.', false);
+    expect($('access-note').hidden).toBe(true);
+    view.showStatus(null, false);
+    expect($('access-note').hidden).toBe(false);
+  });
+
+  it('hides the one-time section while a reload is pending', () => {
+    view.render({ supported: true, hostname: 'a.com', mode: 'off' });
+    view.showStatus('Turned off for this site.', true);
+    expect($('once-section').hidden).toBe(true);
+  });
+
+  it('hides the one-time section once the page has been unblocked', () => {
+    view.render({ supported: true, hostname: 'a.com', mode: 'off' });
+    view.hideOnce();
+    expect($('once-section').hidden).toBe(true);
+  });
+
   it('shows status and the reload button when needed', () => {
     view.render({ supported: true, hostname: 'a.com', mode: 'off' });
     view.showStatus('Turned off.', true);

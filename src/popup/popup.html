@@ -28,7 +28,7 @@
           <input type="radio" name="mode" value="off" aria-describedby="mode-off-description">
           <span class="mode__body">
             <span class="mode__title">Off</span>
-            <span class="mode__description" id="mode-off-description">Do nothing. The site works the way it normally does.</span>
+            <span class="mode__description" id="mode-off-description">Do nothing. The site works as usual.</span>
           </span>
         </label>
 
@@ -44,7 +44,7 @@
           <input type="radio" name="mode" value="aggressive" aria-describedby="mode-aggressive-description">
           <span class="mode__body">
             <span class="mode__title">Aggressive</span>
-            <span class="mode__description" id="mode-aggressive-description">Try this only if Standard did not work. It also overrides the site's own code, which can break some features on the site.</span>
+            <span class="mode__description" id="mode-aggressive-description">Use only if Standard did not work. It also overrides the site's own code, so some site features may break.</span>
           </span>
         </label>
       </fieldset>
@@ -59,12 +59,14 @@
       </div>
 
       <section class="once" id="once-section" aria-labelledby="once-heading">
-        <h2 class="once__heading" id="once-heading">Only need it right now?</h2>
         <p class="once__text">
-          Unblock just this page until you reload or leave it. Nothing is saved, and Chrome will not ask for access.
+          <strong id="once-heading">Only need it right now?</strong>
+          Unblock just this page until you reload or leave it. Nothing is saved.
         </p>
-        <button type="button" id="once" class="button">Unblock this page only</button>
-        <p class="once__shortcut" id="once-shortcut" hidden></p>
+        <button type="button" id="once" class="button button--split">
+          <span>Unblock this page only</span>
+          <kbd class="once__shortcut" id="once-shortcut" title="Keyboard shortcut" hidden></kbd>
+        </button>
       </section>
     </section>
   </main>
