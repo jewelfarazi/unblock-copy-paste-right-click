@@ -27,7 +27,7 @@
   "commands": {
     "unblock-tab-once": {
       "suggested_key": { "default": "Alt+Shift+U" },
-      "description": "Unblock the current tab until it reloads"
+      "description": "Unblock this page only, until you reload or leave it"
     }
   }
 }

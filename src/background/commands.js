@@ -1,7 +1,7 @@
+import { UNBLOCK_ONCE_COMMAND } from '../shared/command-names.js';
 import { injectIntoTab } from '../shared/inject.js';
 
-// Must match the key under "commands" in manifest.json.
-export const UNBLOCK_ONCE_COMMAND = 'unblock-tab-once';
+export { UNBLOCK_ONCE_COMMAND };
 
 /**
  * The keyboard shortcut grants activeTab, so it unblocks the current page

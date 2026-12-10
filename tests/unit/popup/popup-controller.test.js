@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { applyMode, loadPopupState, unblockOnce } from '../../../src/popup/popup-controller.js';
+import { applyMode, getUnblockOnceShortcut, loadPopupState, unblockOnce } from '../../../src/popup/popup-controller.js';
 import { createFakePermissions, createFakeScripting } from '../../helpers/fake-chrome.js';
 
 const tabsWith = (tab) => ({ query: vi.fn(async () => (tab ? [tab] : [])) });
@@ -113,5 +113,20 @@ describe('unblockOnce', () => {
     scripting.executeScript.mockRejectedValue(new Error('nope'));
     const result = await unblockOnce({ scripting, state: baseState });
     expect(result.message).toMatch(/could not/i);
+  });
+});
+
+describe('getUnblockOnceShortcut', () => {
+  it('returns the shortcut the user has assigned', async () => {
+    const commands = { getAll: vi.fn(async () => [
+      { name: '_execute_action', shortcut: '' },
+      { name: 'unblock-tab-once', shortcut: '⌥⇧U' },
+    ]) };
+    expect(await getUnblockOnceShortcut(commands)).toBe('⌥⇧U');
+  });
+
+  it('returns an empty string when no shortcut is set or the call fails', async () => {
+    expect(await getUnblockOnceShortcut({ getAll: async () => [{ name: 'unblock-tab-once' }] })).toBe('');
+    expect(await getUnblockOnceShortcut({ getAll: async () => { throw new Error('x'); } })).toBe('');
   });
 });

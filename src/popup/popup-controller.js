@@ -4,6 +4,7 @@
  * Chrome only shows the permission prompt while a user gesture is active, so
  * applyMode() must call permissions.request() before awaiting anything else.
  */
+import { UNBLOCK_ONCE_COMMAND } from '../shared/command-names.js';
 import { injectIntoTab } from '../shared/inject.js';
 import {
   MODES,
@@ -14,13 +15,13 @@ import {
 } from '../shared/site-settings.js';
 
 const MESSAGES = Object.freeze({
-  enabled: 'Unblocked. If something is still blocked, reload the page.',
+  enabled: 'Done. Right-click, copy and paste now work on this site. If something is still blocked, reload the page.',
   injectFailed: 'Saved. Reload the page to apply it.',
-  steppedDown: 'Switched to Standard. Reload the page to remove Aggressive mode.',
-  turnedOff: 'Turned off. Reload the page to restore its original behavior.',
-  denied: 'Access to this site was not granted, so nothing changed.',
-  once: 'Unblocked until you reload or leave this page.',
-  onceFailed: 'Could not unblock this page.',
+  steppedDown: 'Switched to Standard. Reload the page to finish turning Aggressive off.',
+  turnedOff: 'Turned off for this site. Reload the page to put it back to normal.',
+  denied: 'Chrome access was not granted, so nothing changed.',
+  once: 'Unblocked on this page until you reload or leave it.',
+  onceFailed: 'Could not unblock this page. Try reloading it, then try again.',
 });
 
 const result = (mode, message, needsReload) => Object.freeze({ mode, message, needsReload });
@@ -70,5 +71,14 @@ export async function unblockOnce({ state, scripting }) {
     return { message: MESSAGES.once };
   } catch {
     return { message: MESSAGES.onceFailed };
+  }
+}
+
+export async function getUnblockOnceShortcut(commands) {
+  try {
+    const all = await commands.getAll();
+    return all.find((command) => command.name === UNBLOCK_ONCE_COMMAND)?.shortcut ?? '';
+  } catch {
+    return '';
   }
 }

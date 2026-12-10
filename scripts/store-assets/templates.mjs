@@ -4,12 +4,6 @@
  * match what users will see.
  */
 
-const MODE_HINTS = Object.freeze({
-  off: 'The site behaves as its owner intended.',
-  standard: 'Restores right-click, text selection, copy and paste. Works on most sites.',
-  aggressive: 'Also overrides the page\'s own scripts. Use it only when Standard is not enough; it can break parts of the site.',
-});
-
 const BASE_CSS = `
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -31,30 +25,23 @@ const BASE_CSS = `
   .accent { color: #1a73e8; }
 `;
 
-const popupCard = ({ popupCss, iconUri, site, mode, status }) => {
-  const option = (value, label) => `
-    <label class="modes__option">
-      <input type="radio" name="mode" value="${value}" ${value === mode ? 'checked' : ''}>
-      <span>${label}</span>
-    </label>`;
+/**
+ * Fills the real popup markup (from src/popup/popup.html) with a given state,
+ * so the store images always match the shipped popup.
+ */
+const popupCard = ({ popupCss, popupMain, site, mode, status = '', showOnce = false }) => {
+  const markup = popupMain
+    .replace('<section id="controls" hidden>', '<section id="controls">')
+    .replace('<strong id="site" class="popup__site"></strong>', `<strong id="site" class="popup__site">${site}</strong>`)
+    .replace(`value="${mode}"`, `value="${mode}" checked`)
+    .replace('<p class="popup__note" id="access-note">', `<p class="popup__note" id="access-note"${mode === 'off' ? '' : ' hidden'}>`)
+    .replace('<section class="once" id="once-section"', `<section class="once" id="once-section"${showOnce ? '' : ' hidden'}`)
+    .replace('<p class="once__shortcut" id="once-shortcut" hidden></p>', '<p class="once__shortcut" id="once-shortcut">Keyboard shortcut: Alt+Shift+U</p>')
+    .replace('aria-live="polite"></p>', `aria-live="polite">${status}</p>`);
   return `
   <style>${popupCss.replace(/:root/g, '.popup-scope').replace(/@media \(prefers-color-scheme: dark\)[\s\S]*?\n}\n/, '')}</style>
-  <div class="card popup-scope" style="display: inline-block; font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--fg);">
-    <main class="popup">
-      <header class="popup__header">
-        <img src="${iconUri}" width="20" height="20" alt="">
-        <h1>Unblock Copy &amp; Right-Click</h1>
-      </header>
-      <section>
-        <p class="popup__site">${site}</p>
-        <fieldset class="modes">
-          <legend>On this site</legend>
-          ${option('off', 'Off')}${option('standard', 'Standard')}${option('aggressive', 'Aggressive')}
-        </fieldset>
-        <p class="popup__hint">${MODE_HINTS[mode]}</p>
-        ${status ? `<p class="popup__status">${status}</p>` : ''}
-      </section>
-    </main>
+  <div class="card popup-scope" style="display: inline-block; text-align: left; font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--fg);">
+    ${markup}
   </div>`;
 };
 
@@ -77,7 +64,7 @@ export function screenshotOverview(ctx) {
           <li>Runs only on the sites you turn it on for</li>
         </ul>
       </div>
-      <div class="popup-holder">${popupCard({ ...ctx, site: 'example.com', mode: 'standard', status: 'Unblocked. If something is still blocked, reload the page.' })}</div>
+      <div class="popup-holder">${popupCard({ ...ctx, site: 'example.com', mode: 'standard', status: 'Done. Right-click, copy and paste now work on this site. If something is still blocked, reload the page.' })}</div>
     </div>`, `
     .layout { display: grid; grid-template-columns: 1fr 380px; gap: 72px; align-items: center; height: 100%; padding: 0 96px; }
     .brand__name { font-size: 22px; }
@@ -85,36 +72,34 @@ export function screenshotOverview(ctx) {
     ul { margin: 0; padding: 0; list-style: none; font-size: 22px; line-height: 1.5; color: #3c4043; }
     li { padding-left: 34px; position: relative; margin-bottom: 12px; }
     li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: #1a73e8; }
-    .popup-holder .card { transform: scale(1.25); transform-origin: center; }
+    .popup-holder .card { transform: scale(1.15); transform-origin: center; }
   `);
 }
 
 export function screenshotModes(ctx) {
-  const mode = (name, title, text) => `
-    <div class="mode card">
-      <h2>${title}</h2>
-      <p>${text}</p>
-      <div class="mini">${popupCard({ ...ctx, site: 'example.com', mode: name, status: '' })}</div>
-    </div>`;
+  const item = (title, text) => `<li><strong>${title}</strong><span>${text}</span></li>`;
   return page(1280, 800, `
-    <div class="wrap">
-      <h1>You choose how much to unblock, site by site</h1>
-      <div class="modes-row">
-        ${mode('off', 'Off', 'The default. The extension does nothing on the site.')}
-        ${mode('standard', 'Standard', 'Shields right-click, selection, copy and paste from the page\'s blocking code.')}
-        ${mode('aggressive', 'Aggressive', 'For stubborn sites. Also neutralizes the page\'s own blocking scripts.')}
+    <div class="layout">
+      <div class="popup-holder">${popupCard({ ...ctx, site: 'example.com', mode: 'off', showOnce: true })}</div>
+      <div class="copy">
+        <h1>You choose what happens on each site</h1>
+        <ul>
+          ${item('Off', 'The default. The site works exactly as usual.')}
+          ${item('Standard', 'Unblocks right-click, text selection, copy and paste. The right choice for most sites.')}
+          ${item('Aggressive', 'For stubborn sites where Standard is not enough.')}
+          ${item('This page only', 'Unblock once, without saving the site. Also on Alt+Shift+U.')}
+          ${item('Force paste', 'Right-click any text field to type in your clipboard text.')}
+        </ul>
       </div>
-      <p class="extras"><strong>Force paste</strong> from the right-click menu &nbsp;·&nbsp; <strong>Alt+Shift+U</strong> to unblock a tab once</p>
     </div>`, `
-    .wrap { padding: 0 72px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    h1 { font-size: 40px; margin: 0 0 40px; letter-spacing: -0.02em; }
-    .modes-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: stretch; }
-    .mode { padding: 28px; display: flex; flex-direction: column; }
-    .mode h2 { margin: 0 0 8px; font-size: 26px; color: #1a73e8; }
-    .mode > p { margin: 0 0 20px; font-size: 17px; line-height: 1.45; color: #3c4043; min-height: 74px; }
-    .mini { display: flex; justify-content: center; align-items: flex-start; flex: 1; }
-    .mini .card { box-shadow: 0 4px 16px rgba(32, 33, 36, 0.14); }
-    .extras { margin: 36px 0 0; font-size: 20px; color: #3c4043; text-align: center; }
+    .layout { display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: center; height: 100%; padding: 0 96px; }
+    .popup-holder { display: flex; justify-content: center; }
+    .popup-holder .card { transform: scale(1.05); }
+    h1 { font-size: 40px; line-height: 1.15; margin: 0 0 28px; letter-spacing: -0.02em; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0 12px 18px; border-left: 4px solid #1a73e8; margin-bottom: 12px; background: rgba(255, 255, 255, 0.6); border-radius: 0 8px 8px 0; }
+    li strong { font-size: 21px; }
+    li span { font-size: 18px; color: #3c4043; line-height: 1.4; }
   `);
 }
 

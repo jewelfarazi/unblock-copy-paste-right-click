@@ -1,5 +1,5 @@
 import { loadSites, saveSiteMode } from '../shared/storage.js';
-import { applyMode, loadPopupState, unblockOnce } from './popup-controller.js';
+import { applyMode, getUnblockOnceShortcut, loadPopupState, unblockOnce } from './popup-controller.js';
 import { createPopupView } from './popup-view.js';
 
 const view = createPopupView(document);
@@ -8,6 +8,7 @@ async function start() {
   let state = await loadPopupState({ tabs: chrome.tabs, loadSites: () => loadSites() });
   view.render(state);
   if (!state.supported) return;
+  view.setShortcut(await getUnblockOnceShortcut(chrome.commands));
 
   view.bind({
     async onModeChange(nextMode) {

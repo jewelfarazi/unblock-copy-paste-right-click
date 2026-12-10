@@ -19,11 +19,16 @@ const ASSETS = Object.freeze([
   { file: 'marquee-1400x560.png', width: 1400, height: 560, render: marquee },
 ]);
 
-const [popupCss, icon] = await Promise.all([
+const [popupCss, popupHtml, icon] = await Promise.all([
   readFile(resolve(root, 'src/popup/popup.css'), 'utf8'),
+  readFile(resolve(root, 'src/popup/popup.html'), 'utf8'),
   readFile(resolve(root, 'assets/icons/icon-128.png')),
 ]);
-const ctx = Object.freeze({ popupCss, iconUri: `data:image/png;base64,${icon.toString('base64')}` });
+const iconUri = `data:image/png;base64,${icon.toString('base64')}`;
+const popupMain = popupHtml
+  .slice(popupHtml.indexOf('<main'), popupHtml.indexOf('</main>') + '</main>'.length)
+  .replace('../icons/icon-32.png', iconUri);
+const ctx = Object.freeze({ popupCss, popupMain, iconUri });
 
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();

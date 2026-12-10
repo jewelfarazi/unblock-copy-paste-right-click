@@ -17,32 +17,55 @@
     </section>
 
     <section id="controls" hidden>
-      <p class="popup__site" id="site"></p>
+      <p class="popup__intro">
+        What should this extension do on <strong id="site" class="popup__site"></strong>?
+      </p>
 
       <fieldset class="modes" id="modes">
-        <legend>On this site</legend>
-        <label class="modes__option">
-          <input type="radio" name="mode" value="off">
-          <span>Off</span>
+        <legend class="visually-hidden">Mode for this site</legend>
+
+        <label class="mode">
+          <input type="radio" name="mode" value="off" aria-describedby="mode-off-description">
+          <span class="mode__body">
+            <span class="mode__title">Off</span>
+            <span class="mode__description" id="mode-off-description">Do nothing. The site works the way it normally does.</span>
+          </span>
         </label>
-        <label class="modes__option">
-          <input type="radio" name="mode" value="standard">
-          <span>Standard</span>
+
+        <label class="mode">
+          <input type="radio" name="mode" value="standard" aria-describedby="mode-standard-description">
+          <span class="mode__body">
+            <span class="mode__title">Standard <span class="mode__tag">Recommended</span></span>
+            <span class="mode__description" id="mode-standard-description">Unblock right-click, text selection, copy and paste. Works on most sites.</span>
+          </span>
         </label>
-        <label class="modes__option">
-          <input type="radio" name="mode" value="aggressive">
-          <span>Aggressive</span>
+
+        <label class="mode">
+          <input type="radio" name="mode" value="aggressive" aria-describedby="mode-aggressive-description">
+          <span class="mode__body">
+            <span class="mode__title">Aggressive</span>
+            <span class="mode__description" id="mode-aggressive-description">Try this only if Standard did not work. It also overrides the site's own code, which can break some features on the site.</span>
+          </span>
         </label>
       </fieldset>
 
-      <p class="popup__hint" id="hint"></p>
+      <p class="popup__note" id="access-note">
+        Your choice is remembered for this site. The first time, Chrome will ask you to allow access to it.
+      </p>
 
-      <p class="popup__status" id="status" role="status" aria-live="polite"></p>
-
-      <div class="popup__actions">
+      <div class="popup__feedback">
+        <p class="popup__status" id="status" role="status" aria-live="polite"></p>
         <button type="button" id="reload" class="button button--primary" hidden>Reload page</button>
-        <button type="button" id="once" class="button">Unblock this tab once</button>
       </div>
+
+      <section class="once" id="once-section" aria-labelledby="once-heading">
+        <h2 class="once__heading" id="once-heading">Only need it right now?</h2>
+        <p class="once__text">
+          Unblock just this page until you reload or leave it. Nothing is saved, and Chrome will not ask for access.
+        </p>
+        <button type="button" id="once" class="button">Unblock this page only</button>
+        <p class="once__shortcut" id="once-shortcut" hidden></p>
+      </section>
     </section>
   </main>
   <script src="popup.js"></script>

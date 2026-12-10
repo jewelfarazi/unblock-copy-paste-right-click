@@ -28,15 +28,17 @@ WHAT IT DOES
 
 YOU CHOOSE THE SITES
 The extension does nothing until you turn it on for a site. Click the toolbar icon on a page and pick a mode:
-- Off: the default. The site behaves as its owner intended.
-- Standard: shields right-click, selection, copy and paste from the site's blocking code. Works on most sites.
-- Aggressive: for stubborn sites. Also neutralizes the site's own blocking scripts. It can break parts of some sites, so use it only when Standard is not enough.
+- Off: the default. Do nothing; the site works the way it normally does.
+- Standard (recommended): unblock right-click, text selection, copy and paste. Works on most sites.
+- Aggressive: try this only if Standard did not work. It also overrides the site's own code, which can break some features on the site.
+
+Your choice is remembered for each site.
 
 The toolbar badge shows ON or MAX on sites where it is active.
 
 ALSO INCLUDED
 - Force paste: right-click any text field and choose "Force paste" to type in your clipboard text, even where a normal paste is undone.
-- Unblock once: press Alt+Shift+U, or use "Unblock this tab once" in the popup, to unblock the current page until it reloads, without saving the site.
+- This page only: click "Unblock this page only" in the popup, or press Alt+Shift+U, to unblock the page you are on until you reload or leave it. Nothing is saved, and Chrome does not ask for access to the site.
 
 PRIVACY
 - No data is collected or sent anywhere. There are no analytics and no servers.
@@ -70,7 +72,7 @@ LIMITS
 |---|---|
 | `storage` | Saves the list of sites the user turned the extension on for, and the mode chosen for each site. |
 | `scripting` | Injects the unblocking script and the text-selection stylesheet into the sites the user enabled, and into the current tab when the user asks. |
-| `activeTab` | Lets "Unblock this tab once", the Alt+Shift+U shortcut and "Force paste" work on the current tab without permanent access to the site. |
+| `activeTab` | Lets "Unblock this page only", the Alt+Shift+U shortcut and "Force paste" work on the current tab without permanent access to the site. |
 | `contextMenus` | Adds the "Force paste" item to the right-click menu of text fields. |
 | Host permissions (optional, `*://*/*`) | Requested for one site at a time, only when the user turns the extension on for that site, and removed when they turn it off. Needed to run the unblocking script as the page starts loading. |
 

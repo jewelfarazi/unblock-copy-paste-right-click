@@ -1,11 +1,8 @@
 /**
  * Popup DOM rendering and event wiring. No chrome.* calls here.
+ * The mode descriptions live in popup.html so they are always visible.
  */
-const HINTS = Object.freeze({
-  off: 'The site behaves as its owner intended.',
-  standard: 'Restores right-click, text selection, copy and paste. Works on most sites.',
-  aggressive: 'Also overrides the page\'s own scripts. Use it only when Standard is not enough; it can break parts of the site.',
-});
+const OFF = 'off';
 
 export function createPopupView(doc) {
   const el = (id) => doc.getElementById(id);
@@ -17,10 +14,16 @@ export function createPopupView(doc) {
       el('controls').hidden = !state.supported;
       if (!state.supported) return;
 
+      const isOff = state.mode === OFF;
       el('site').textContent = state.hostname;
       radios().forEach((input) => { input.checked = input.value === state.mode; });
-      el('hint').textContent = HINTS[state.mode];
-      el('once').hidden = state.mode !== 'off';
+      el('access-note').hidden = !isOff;
+      el('once-section').hidden = !isOff;
+    },
+
+    setShortcut(shortcut) {
+      el('once-shortcut').hidden = !shortcut;
+      el('once-shortcut').textContent = shortcut ? `Keyboard shortcut: ${shortcut}` : '';
     },
 
     showStatus(message, needsReload) {
