@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement related to right-click, selection, copy or paste.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the extension does not help with today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+  - type: markdown
+    attributes:
+      value: |
+        The extension keeps one purpose (unblocking right-click, selection, copy and paste), collects no data and asks for no install-time permissions. Ideas outside that may be declined.

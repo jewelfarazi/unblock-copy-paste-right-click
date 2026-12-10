@@ -2,8 +2,9 @@
 
 Last updated: December 10, 2026
 
-Unblock Copy, Paste & Right-Click does not collect, store, sell or share any personal
-data or browsing activity.
+Unblock Copy, Paste & Right-Click does not collect, store, sell or share any
+personal data or browsing activity. Its source code is public at
+https://github.com/jewelfarazi/unblock-copy-paste-right-click.
 
 ## What the extension stores
 
@@ -39,4 +40,5 @@ new date.
 
 ## Contact
 
-Questions about this policy: [your contact email or support page].
+Questions about this policy: open an issue at
+https://github.com/jewelfarazi/unblock-copy-paste-right-click/issues.

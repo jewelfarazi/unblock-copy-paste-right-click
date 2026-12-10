@@ -4,6 +4,27 @@
   "description": "Re-enable right-click, text selection, copy and paste on sites that block them.",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "author": "Jewel Farazi",
+  "homepage": "https://github.com/jewelfarazi/unblock-copy-paste-right-click#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jewelfarazi/unblock-copy-paste-right-click.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jewelfarazi/unblock-copy-paste-right-click/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "right-click",
+    "copy-paste",
+    "text-selection",
+    "clipboard"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:e2e": "node scripts/build.mjs --e2e",

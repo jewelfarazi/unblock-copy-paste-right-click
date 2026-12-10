@@ -44,6 +44,7 @@ PRIVACY
 - No data is collected or sent anywhere. There are no analytics and no servers.
 - The list of sites you enabled is stored in Chrome's own sync storage.
 - The extension asks for access to a site only when you turn it on for that site, and gives the access back when you turn it off.
+- Open source (MIT): https://github.com/jewelfarazi/unblock-copy-paste-right-click
 
 LIMITS
 - Pages that draw their own text, such as some online document editors, have no normal text to unblock.
@@ -87,6 +88,11 @@ Certify all three statements:
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** the public URL where you host
-[`docs/privacy-policy.md`](../privacy-policy.md), for example through GitHub
-Pages.
+**Privacy policy URL:**
+https://github.com/jewelfarazi/unblock-copy-paste-right-click/blob/main/docs/privacy-policy.md
+
+**Support URL** (Store listing tab, optional):
+https://github.com/jewelfarazi/unblock-copy-paste-right-click/issues
+
+**Homepage URL** (optional):
+https://github.com/jewelfarazi/unblock-copy-paste-right-click

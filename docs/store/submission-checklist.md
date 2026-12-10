@@ -7,8 +7,8 @@
 - [ ] Complete the trader / non-trader declaration (required for EU users).
       A free personal project is usually "non-trader".
 - [ ] Verify the contact email shown on the listing.
-- [ ] Publish the privacy policy (`docs/privacy-policy.md`) at a public URL,
-      and fill in its contact line first.
+- [ ] Make sure the GitHub repository is public, so the privacy policy URL in
+      `docs/store/listing.md` opens for reviewers.
 
 ## Every release
 
