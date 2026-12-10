@@ -190,11 +190,12 @@ body {
   font: 11px/16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Same border, corners and padding as the mode rows above. */
 .button {
   width: 100%;
-  padding: 7px 12px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--fg);
   font: inherit;
