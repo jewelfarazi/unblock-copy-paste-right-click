@@ -33,7 +33,7 @@ async function bundleScripts() {
     target: 'chrome120',
     legalComments: 'none',
     logLevel: 'warning',
-    define: { __E2E__: String(isE2e) },
+    dropLabels: isE2e ? [] : ['E2E_ONLY'],
   });
 }
 
