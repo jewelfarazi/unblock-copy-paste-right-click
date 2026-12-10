@@ -5,7 +5,7 @@ code in `src/`; update both together.
 
 ## Store listing tab
 
-**Name:** Unblock Copy & Right-Click
+**Name:** Unblock Copy, Paste & Right-Click
 
 **Summary** (from `manifest.json`, 132 characters max):
 
@@ -18,7 +18,7 @@ code in `src/`; update both together.
 **Description:**
 
 ```
-Some websites turn off right-click, text selection, copying or pasting. Unblock Copy & Right-Click gives those back, on the sites you choose.
+Some websites turn off right-click, text selection, copying or pasting. Unblock Copy, Paste & Right-Click gives those back, on the sites you choose.
 
 WHAT IT DOES
 - Restores the normal right-click menu

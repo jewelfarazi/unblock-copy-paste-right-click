@@ -15,7 +15,7 @@
 1. [ ] Bump `version` in `package.json`. The build copies it into the manifest;
        the store rejects an upload whose version is not higher than the last.
 2. [ ] `npm test` and `npm run test:e2e` pass.
-3. [ ] `npm run zip`: creates `release/unblock-copy-right-click-v<version>.zip`.
+3. [ ] `npm run zip`: creates `release/unblock-copy-paste-right-click-v<version>.zip`.
 4. [ ] Load `dist/` unpacked at `chrome://extensions` (Developer mode on) and
        try a real site: turn it on, right-click, copy, paste, then turn it off.
 5. [ ] Upload the zip in the Developer Dashboard (Package > Upload new package).

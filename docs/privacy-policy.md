@@ -1,8 +1,8 @@
-# Privacy policy: Unblock Copy & Right-Click
+# Privacy policy: Unblock Copy, Paste & Right-Click
 
 Last updated: December 10, 2026
 
-Unblock Copy & Right-Click does not collect, store, sell or share any personal
+Unblock Copy, Paste & Right-Click does not collect, store, sell or share any personal
 data or browsing activity.
 
 ## What the extension stores

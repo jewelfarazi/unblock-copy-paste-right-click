@@ -31,7 +31,7 @@ export function createForcePasteClickHandler(scripting) {
  */
 export async function forcePaste() {
   const fail = (reason, message) => {
-    window.alert(`Unblock Copy & Right-Click: ${message}`);
+    window.alert(`Unblock Copy, Paste & Right-Click: ${message}`);
     return { ok: false, reason };
   };
 

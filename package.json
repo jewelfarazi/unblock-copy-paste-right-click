@@ -1,5 +1,5 @@
 {
-  "name": "unblock-copy-right-click",
+  "name": "unblock-copy-paste-right-click",
   "version": "1.0.0",
   "description": "Re-enable right-click, text selection, copy and paste on sites that block them.",
   "private": true,

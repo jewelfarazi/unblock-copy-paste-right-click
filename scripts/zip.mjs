@@ -1,5 +1,5 @@
 /**
- * Packs dist/ into release/unblock-copy-right-click-v<version>.zip for upload
+ * Packs dist/ into release/unblock-copy-paste-right-click-v<version>.zip for upload
  * to the Chrome Web Store. Run through "npm run zip", which builds first.
  */
 import { execFileSync } from 'node:child_process';
@@ -17,7 +17,7 @@ if ('host_permissions' in manifest) {
   throw new Error('dist/ looks like an E2E build (it grants host permissions). Run "npm run build" first.');
 }
 
-const zipPath = resolve(releaseDir, `unblock-copy-right-click-v${manifest.version}.zip`);
+const zipPath = resolve(releaseDir, `unblock-copy-paste-right-click-v${manifest.version}.zip`);
 await mkdir(releaseDir, { recursive: true });
 if (existsSync(zipPath)) await rm(zipPath);
 

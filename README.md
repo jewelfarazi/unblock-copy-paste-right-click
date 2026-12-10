@@ -1,4 +1,4 @@
-# Unblock Copy & Right-Click
+# Unblock Copy, Paste & Right-Click
 
 Chrome extension (Manifest V3) that re-enables right-click, text selection,
 copy and paste on websites that block them, on sites the user chooses.
@@ -36,7 +36,7 @@ Site settings are stored in `chrome.storage.sync`, one key per site
 | `npm run test:coverage` | Unit tests with coverage; fails below 80% |
 | `npm run test:e2e` | Builds `dist-e2e/` and runs Playwright against local fixture pages. Needs `npx playwright install chromium` once. |
 | `npm run build` | Builds the extension into `dist/` |
-| `npm run zip` | Builds and packs `release/unblock-copy-right-click-v<version>.zip` for the Web Store |
+| `npm run zip` | Builds and packs `release/unblock-copy-paste-right-click-v<version>.zip` for the Web Store |
 | `npm run icons` | Renders `assets/icons/icon.svg` to PNGs |
 | `npm run store-assets` | Renders the Web Store screenshots and promo tiles into `assets/store/` |
 

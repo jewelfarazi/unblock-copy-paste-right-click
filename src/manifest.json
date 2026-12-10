@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Unblock Copy & Right-Click",
+  "name": "Unblock Copy, Paste & Right-Click",
   "short_name": "Unblock Copy",
   "version": "0.0.0",
   "description": "Re-enable right-click, text selection, copy and paste on sites that block them. You choose which sites.",
@@ -12,7 +12,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Unblock Copy & Right-Click",
+    "default_title": "Unblock Copy, Paste & Right-Click",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

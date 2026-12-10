@@ -55,7 +55,7 @@ export function screenshotOverview(ctx) {
   return page(1280, 800, `
     <div class="layout">
       <div class="copy">
-        <div class="brand"><img src="${ctx.iconUri}" width="56" height="56" alt=""><span class="brand__name">Unblock Copy &amp; Right-Click</span></div>
+        <div class="brand"><img src="${ctx.iconUri}" width="56" height="56" alt=""><span class="brand__name">Unblock Copy, Paste &amp; Right-Click</span></div>
         <h1>Right-click, select, copy and paste <span class="accent">again</span>.</h1>
         <ul>
           <li>Works on sites that disable right-click or text selection</li>
@@ -107,7 +107,7 @@ export function promoTile(ctx) {
   return page(440, 280, `
     <div class="tile">
       <img src="${ctx.iconUri}" width="96" height="96" alt="">
-      <div class="brand__name">Unblock Copy &amp;<br>Right-Click</div>
+      <div class="brand__name">Unblock Copy, Paste &amp;<br>Right-Click</div>
       <div class="tag">Select, copy and paste anywhere</div>
     </div>`, `
     .tile { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
@@ -120,7 +120,7 @@ export function marquee(ctx) {
   return page(1400, 560, `
     <div class="layout">
       <div>
-        <div class="brand"><img src="${ctx.iconUri}" width="112" height="112" alt=""><span class="brand__name">Unblock Copy &amp; Right-Click</span></div>
+        <div class="brand"><img src="${ctx.iconUri}" width="112" height="112" alt=""><span class="brand__name">Unblock Copy, Paste &amp;<br>Right-Click</span></div>
         <p class="tag">Right-click, select, copy and paste on sites that block them. You choose the sites.</p>
       </div>
       <div class="popup-holder">${popupCard({ ...ctx, site: 'example.com', mode: 'standard', status: '' })}</div>
