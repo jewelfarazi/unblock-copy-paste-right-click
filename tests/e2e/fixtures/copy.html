@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: copy and selection blocked</title>
+  <style>
+    .no-select { user-select: none !important; -webkit-user-select: none !important; }
+  </style>
+  <script>
+    window.__hits = [];
+    document.addEventListener('copy', (e) => {
+      window.__hits.push('copy');
+      e.clipboardData.setData('text/plain', 'HACKED');
+      e.preventDefault();
+    });
+    document.addEventListener('selectstart', (e) => { window.__hits.push('selectstart'); e.preventDefault(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') { window.__hits.push('keydown'); e.preventDefault(); }
+    });
+  </script>
+</head>
+<body class="no-select">
+  <p id="text" style="user-select: none !important">Original text</p>
+</body>
+</html>

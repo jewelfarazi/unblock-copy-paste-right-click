@@ -1,0 +1,42 @@
+import { loadSites, saveSiteMode } from '../shared/storage.js';
+import { applyMode, loadPopupState, unblockOnce } from './popup-controller.js';
+import { createPopupView } from './popup-view.js';
+
+const view = createPopupView(document);
+
+async function start() {
+  let state = await loadPopupState({ tabs: chrome.tabs, loadSites: () => loadSites() });
+  view.render(state);
+  if (!state.supported) return;
+
+  view.bind({
+    async onModeChange(nextMode) {
+      view.setBusy(true);
+      const outcome = await applyMode({
+        state,
+        nextMode,
+        permissions: chrome.permissions,
+        scripting: chrome.scripting,
+        saveSiteMode: (host, mode) => saveSiteMode(host, mode),
+      });
+      state = { ...state, mode: outcome.mode };
+      view.render(state);
+      view.showStatus(outcome.message, outcome.needsReload);
+      view.setBusy(false);
+    },
+
+    async onOnce() {
+      view.setBusy(true);
+      const outcome = await unblockOnce({ state, scripting: chrome.scripting });
+      view.showStatus(outcome.message, false);
+      view.setBusy(false);
+    },
+
+    async onReload() {
+      await chrome.tabs.reload(state.tabId);
+      window.close();
+    },
+  });
+}
+
+start();

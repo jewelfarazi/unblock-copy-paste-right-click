@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Unblock Copy &amp; Right-Click</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <img src="../icons/icon-32.png" width="20" height="20" alt="">
+      <h1>Unblock Copy &amp; Right-Click</h1>
+    </header>
+
+    <section id="unsupported" class="popup__notice" hidden>
+      <p>Chrome does not let extensions run on this page.</p>
+    </section>
+
+    <section id="controls" hidden>
+      <p class="popup__site" id="site"></p>
+
+      <fieldset class="modes" id="modes">
+        <legend>On this site</legend>
+        <label class="modes__option">
+          <input type="radio" name="mode" value="off">
+          <span>Off</span>
+        </label>
+        <label class="modes__option">
+          <input type="radio" name="mode" value="standard">
+          <span>Standard</span>
+        </label>
+        <label class="modes__option">
+          <input type="radio" name="mode" value="aggressive">
+          <span>Aggressive</span>
+        </label>
+      </fieldset>
+
+      <p class="popup__hint" id="hint"></p>
+
+      <p class="popup__status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="popup__actions">
+        <button type="button" id="reload" class="button button--primary" hidden>Reload page</button>
+        <button type="button" id="once" class="button">Unblock this tab once</button>
+      </div>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

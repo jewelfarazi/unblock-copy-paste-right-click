@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: paste blocked</title>
+  <script>
+    window.__hits = [];
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') { window.__hits.push('keydown'); e.preventDefault(); }
+    });
+    document.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'insertFromPaste') { window.__hits.push('beforeinput'); e.preventDefault(); }
+    });
+  </script>
+</head>
+<body>
+  <label>Confirm email <input id="box" onpaste="window.__hits.push('inline'); return false"></label>
+</body>
+</html>

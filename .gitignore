@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-e2e/
+coverage/
+test-results/
+playwright-report/
+release/
+.claude/settings.local.json
+.DS_Store

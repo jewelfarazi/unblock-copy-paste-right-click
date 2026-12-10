@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: blockers the capture-phase shield cannot reach</title>
+  <script>
+    // A detached element is not on window's event path, which stands in for
+    // listeners the page attached before the extension could run.
+    window.__probe = (setup, type) => {
+      const el = document.createElement('div');
+      setup(el);
+      const event = new MouseEvent(type, { cancelable: true });
+      el.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    window.__viaListener = () => window.__probe((el) => el.addEventListener('contextmenu', (e) => e.preventDefault()), 'contextmenu');
+    window.__viaProperty = () => window.__probe((el) => { el.oncontextmenu = () => false; }, 'contextmenu');
+    window.__clickStillCancels = () => window.__probe((el) => el.addEventListener('click', (e) => e.preventDefault()), 'click');
+  </script>
+</head>
+<body>
+  <p id="target" oncopy="return false">Aggressive mode fixture</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture: right-click blocked</title>
+  <script>
+    window.__hits = [];
+    // Registered before the body exists, the same way many sites do it.
+    document.addEventListener('contextmenu', (e) => { window.__hits.push('listener'); e.preventDefault(); });
+    document.addEventListener('mousedown', (e) => { if (e.button === 2) window.__hits.push('right-mousedown'); });
+    document.oncontextmenu = () => { window.__hits.push('property'); return false; };
+  </script>
+</head>
+<body oncontextmenu="window.__hits.push('inline'); return false">
+  <p id="target">Right-click me.</p>
+  <iframe id="frame" srcdoc="<!DOCTYPE html><body oncontextmenu=&quot;parent.__frameHits.push('inline'); return false&quot;><p id='inner'>Inside the frame</p></body>"></iframe>
+  <script>window.__frameHits = [];</script>
+</body>
+</html>
