@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jewelfarazi/unblock-copy-paste-right-click/actions/workflows/ci.yml/badge.svg)](https://github.com/jewelfarazi/unblock-copy-paste-right-click/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/iklnmejadakcadellcllbmijnlgjkpbn?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/unblock-copy-paste-right/iklnmejadakcadellcllbmijnlgjkpbn)
 
 A Chrome extension that re-enables right-click, text selection, copy and paste
 on websites that block them. It runs only on the sites you choose.
@@ -28,7 +29,7 @@ Full policy: [docs/privacy-policy.md](docs/privacy-policy.md).
 
 ## Install
 
-**From the Chrome Web Store:** coming soon.
+**From the Chrome Web Store:** [Unblock Copy, Paste & Right-Click](https://chromewebstore.google.com/detail/unblock-copy-paste-right/iklnmejadakcadellcllbmijnlgjkpbn).
 
 **From source:**
 
