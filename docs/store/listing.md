@@ -89,10 +89,18 @@ Certify all three statements:
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
 **Privacy policy URL:**
-https://github.com/jewelfarazi/unblock-copy-paste-right-click/blob/main/docs/privacy-policy.md
+https://jewelfarazi.me/unblock-copy-paste-right-click/privacy-policy/
+
+That page is a copy of `docs/privacy-policy.md`, published on the
+developer's verified site (repository `jewelfarazi/jewelfarazi.me`, file
+`src/pages/unblock-copy-paste-right-click/privacy-policy.astro`). When the
+policy changes, update both and give them the same date.
 
 **Support URL** (Store listing tab, optional):
 https://github.com/jewelfarazi/unblock-copy-paste-right-click/issues
 
 **Homepage URL** (optional):
-https://github.com/jewelfarazi/unblock-copy-paste-right-click
+https://jewelfarazi.me/unblock-copy-paste-right-click/
+
+**Official URL** (Store listing tab): `jewelfarazi.me`, verified in Google
+Search Console with the publishing account.
