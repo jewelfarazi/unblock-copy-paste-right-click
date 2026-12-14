@@ -25,7 +25,8 @@ on websites that block them. It runs only on the sites you choose.
   site only when you turn it on there, and gives the access back when you turn it off.
 - Your list of enabled sites stays in Chrome's own sync storage.
 
-Full policy: [docs/privacy-policy.md](docs/privacy-policy.md).
+Full policy: [jewelfarazi.me/unblock-copy-paste-right-click/privacy-policy](https://jewelfarazi.me/unblock-copy-paste-right-click/privacy-policy/)
+(source: [docs/privacy-policy.md](docs/privacy-policy.md)).
 
 ## Install
 
